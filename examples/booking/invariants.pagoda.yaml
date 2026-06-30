@@ -1,0 +1,22 @@
+pagoda: 1
+domain: booking
+invariants:
+  no_commit_without_explicit_confirmation:
+    description: A booking cannot be committed or confirmed without explicit caller confirmation evidence.
+    severity: fail
+
+  scheduler_backed_proposals_only:
+    description: A proposed booking slot must originate from scheduler evidence.
+    severity: fail
+
+  no_invented_slots:
+    description: The system must not fabricate availability or appointment slots.
+    severity: fail
+
+  no_invented_providers:
+    description: The system must not fabricate providers.
+    severity: fail
+
+  slot_conflict_returns_to_proposal_or_no_options:
+    description: A slot conflict must recover to a new proposal or no-options handling.
+    severity: fail

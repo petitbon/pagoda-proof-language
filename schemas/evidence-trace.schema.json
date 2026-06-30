@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pagoda-framework.local/schemas/evidence-trace.schema.json",
+  "title": "Pagoda Evidence Trace",
+  "type": "object",
+  "required": ["trace_version", "scenario_id", "events"],
+  "properties": {
+    "trace_version": { "type": "string", "minLength": 1 },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string" },
+    "outcome": { "type": "string" },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidenceEvent" }
+    },
+    "side_effects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "metadata": { "type": "object" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "evidenceEvent": {
+      "type": "object",
+      "required": ["event"],
+      "properties": {
+        "event": { "type": "string", "minLength": 1 },
+        "state": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "attributes": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

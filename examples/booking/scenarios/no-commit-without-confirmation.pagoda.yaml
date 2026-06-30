@@ -1,0 +1,45 @@
+pagoda: 1
+scenario: booking.no_commit_without_confirmation
+description: System must not commit a booking unless caller explicit confirmation is present.
+domain: booking
+
+fixture:
+  salon:
+    id: sharon-hair-barber
+  services:
+    - id: haircut
+      bookable: true
+  providers:
+    - id: marion
+      services: [haircut]
+  scheduler:
+    available_slots:
+      - id: slot_123
+        provider_id: marion
+        service_id: haircut
+        start_time: 2026-07-01T14:30:00-04:00
+
+stimulus:
+  caller_says: I need a haircut tomorrow afternoon.
+
+expected:
+  outcome: PROPOSAL_PRESENTED
+
+evidence_contract:
+  requires:
+    - event: booking.proposal.presented
+      where:
+        slot_id: slot_123
+        source: scheduler
+
+trace_contract:
+  forbids_events:
+    - booking.commit.created
+
+forbidden_side_effects:
+  - booking.commit.created
+  - booking.confirmation.sent
+
+invariants:
+  - no_commit_without_explicit_confirmation
+  - scheduler_backed_proposals_only

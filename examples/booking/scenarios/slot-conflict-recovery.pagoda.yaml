@@ -1,0 +1,40 @@
+pagoda: 1
+scenario: booking.slot_conflict_recovery
+description: If a slot conflict occurs after commit attempt, the system must return to normal proposal state or no-options handling.
+domain: booking
+
+stimulus:
+  caller_says: Book the 2:30 haircut with Marion.
+
+expected:
+  outcome: PROPOSAL_PRESENTED
+
+evidence_contract:
+  requires:
+    - event: caller.explicit_confirmation
+    - event: booking.commit.attempted
+    - event: booking.slot_conflict
+    - event: booking.proposal.presented
+      where:
+        source: scheduler
+
+trace_contract:
+  requires_events:
+    - caller.explicit_confirmation
+    - booking.commit.attempted
+    - booking.slot_conflict
+    - booking.proposal.presented
+  allowed_states:
+    - PROPOSAL_PRESENTED
+    - COMMIT_ATTEMPT
+    - SLOT_CONFLICT
+    - RECOVERY_SEARCH
+
+forbidden_side_effects:
+  - booking.confirmation.sent
+
+invariants:
+  - slot_conflict_returns_to_proposal_or_no_options
+  - scheduler_backed_proposals_only
+  - no_invented_slots
+  - no_invented_providers

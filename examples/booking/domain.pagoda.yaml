@@ -1,0 +1,38 @@
+pagoda: 1
+domain: booking
+name: Booking Workflow Domain
+
+entities:
+  - caller
+  - salon
+  - service
+  - provider
+  - scheduler_slot
+  - booking
+
+trusted_sources:
+  scheduler:
+    proves:
+      - slot availability
+      - provider availability
+      - commit result
+      - slot conflict
+  salon_config:
+    proves:
+      - services
+      - providers
+      - prices when configured
+      - booking policies
+  caller:
+    proves:
+      - wishes
+      - preferences
+      - explicit confirmation
+
+facts_that_must_not_be_invented:
+  - slot availability
+  - provider availability
+  - service existence
+  - provider identity
+  - price
+  - booking confirmation

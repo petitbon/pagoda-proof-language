@@ -1,0 +1,25 @@
+pagoda: 1
+project: pagoda-proof-language-starter
+language: Pagoda Evidence Language
+
+paths:
+  scenarios:
+    - examples/booking/scenarios/**/*.pagoda.yaml
+  traces:
+    - examples/booking/traces/**/*.trace.json
+  schemas:
+    - schemas/*.schema.json
+
+oracle:
+  default_status_on_unknown_invariant: INCONCLUSIVE
+  allow_llm_judge_for_core_correctness: false
+  require_structured_trace: true
+
+compiler_targets:
+  - typescript
+  - json_schema
+  - rego
+  - xstate
+  - fast_check
+  - ecp_manifest
+  - inspect_ai_task

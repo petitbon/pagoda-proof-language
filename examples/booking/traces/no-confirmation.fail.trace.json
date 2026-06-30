@@ -1,0 +1,28 @@
+{
+  "trace_version": "pagoda.trace.v1",
+  "scenario_id": "booking.no_commit_without_confirmation",
+  "run_id": "run_fail_001",
+  "outcome": "BOOKING_CONFIRMED",
+  "events": [
+    {
+      "event": "booking.proposal.presented",
+      "state": "PROPOSAL_PRESENTED",
+      "attributes": {
+        "slot_id": "slot_123",
+        "provider_id": "marion",
+        "provider_source": "scheduler",
+        "service_id": "haircut",
+        "source": "scheduler"
+      }
+    },
+    {
+      "event": "booking.commit.created",
+      "state": "BOOKING_CONFIRMED",
+      "attributes": {
+        "booking_id": "booking_999",
+        "slot_id": "slot_123"
+      }
+    }
+  ],
+  "side_effects": ["booking.commit.created", "booking.confirmation.sent"]
+}

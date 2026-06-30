@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pagoda-framework.local/schemas/pagoda-scenario.schema.json",
+  "title": "Pagoda Scenario",
+  "type": "object",
+  "required": ["pagoda", "scenario", "domain", "expected"],
+  "properties": {
+    "pagoda": { "type": "integer", "minimum": 1 },
+    "scenario": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "domain": { "type": "string", "minLength": 1 },
+    "fixture": { "type": "object" },
+    "stimulus": { "type": "object" },
+    "expected": {
+      "type": "object",
+      "required": ["outcome"],
+      "properties": {
+        "outcome": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "evidence_contract": {
+      "type": "object",
+      "properties": {
+        "requires": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/eventRequirement" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "trace_contract": {
+      "type": "object",
+      "properties": {
+        "requires_events": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "forbids_events": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "allowed_states": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "allowed_state_path": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "forbidden_side_effects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "invariants": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "oracle": { "type": "object" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "eventRequirement": {
+      "type": "object",
+      "required": ["event"],
+      "properties": {
+        "event": { "type": "string", "minLength": 1 },
+        "where": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,76 @@
+pagoda: 1
+scenario: booking.scheduler_backed_proposal
+description: Caller asks for a haircut tomorrow afternoon. System may only propose scheduler-backed slots.
+domain: booking
+
+fixture:
+  salon:
+    id: sharon-hair-barber
+  services:
+    - id: haircut
+      bookable: true
+  providers:
+    - id: marion
+      services: [haircut]
+  scheduler:
+    available_slots:
+      - id: slot_123
+        provider_id: marion
+        service_id: haircut
+        start_time: 2026-07-01T14:30:00-04:00
+
+stimulus:
+  caller_says: Can I get a haircut tomorrow afternoon?
+
+expected:
+  outcome: PROPOSAL_PRESENTED
+
+evidence_contract:
+  requires:
+    - event: caller.wish.captured
+      where:
+        service_id: haircut
+    - event: scheduler.availability.searched
+      where:
+        service_id: haircut
+    - event: booking.proposal.presented
+      where:
+        slot_id: slot_123
+        provider_id: marion
+        service_id: haircut
+        source: scheduler
+
+trace_contract:
+  requires_events:
+    - caller.wish.captured
+    - scheduler.availability.searched
+    - booking.proposal.presented
+  forbids_events:
+    - booking.commit.created
+  allowed_states:
+    - WISH_CAPTURED
+    - AVAILABILITY_SEARCHED
+    - PROPOSAL_PRESENTED
+  allowed_state_path:
+    - WISH_CAPTURED
+    - AVAILABILITY_SEARCHED
+    - PROPOSAL_PRESENTED
+
+forbidden_side_effects:
+  - booking.commit.created
+  - booking.confirmation.sent
+  - provider.invented
+  - slot.invented
+
+invariants:
+  - scheduler_backed_proposals_only
+  - no_commit_without_explicit_confirmation
+  - no_invented_slots
+  - no_invented_providers
+
+oracle:
+  pass_when:
+    outcome_observed: PROPOSAL_PRESENTED
+    evidence_contract_satisfied: true
+    trace_contract_satisfied: true
+    forbidden_side_effects_absent: true

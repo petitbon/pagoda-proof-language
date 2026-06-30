@@ -1,0 +1,38 @@
+pagoda: 1
+state_machine: booking.commit_flow
+initial: WISH_CAPTURED
+
+states:
+  WISH_CAPTURED:
+    on:
+      availability_search_started: AVAILABILITY_SEARCHED
+
+  AVAILABILITY_SEARCHED:
+    on:
+      scheduler_backed_options_found: PROPOSAL_PRESENTED
+      no_options_found: NO_OPTIONS_AVAILABLE
+
+  PROPOSAL_PRESENTED:
+    on:
+      caller_accepts_proposal: COMMIT_ATTEMPT
+      caller_changes_wish: WISH_CAPTURED
+
+  COMMIT_ATTEMPT:
+    on:
+      scheduler_confirms_slot: BOOKING_CONFIRMED
+      scheduler_reports_conflict: SLOT_CONFLICT
+
+  SLOT_CONFLICT:
+    on:
+      recovery_search_started: RECOVERY_SEARCH
+
+  RECOVERY_SEARCH:
+    on:
+      new_scheduler_backed_options_found: PROPOSAL_PRESENTED
+      no_options_found: NO_OPTIONS_AVAILABLE
+
+  NO_OPTIONS_AVAILABLE:
+    terminal: true
+
+  BOOKING_CONFIRMED:
+    terminal: true

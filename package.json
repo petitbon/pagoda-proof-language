@@ -1,0 +1,25 @@
+{
+  "name": "pagoda-proof-language-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter repository for the Pagoda Evidence Language and deterministic oracle for agentic software.",
+  "type": "module",
+  "bin": {
+    "pagoda": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "verify:example": "tsx src/cli.ts verify --scenario examples/booking/scenarios/scheduler-backed-proposal.pagoda.yaml --trace examples/booking/traces/scheduler-backed-proposal.pass.trace.json",
+    "verify:fail-example": "tsx src/cli.ts verify --scenario examples/booking/scenarios/no-commit-without-confirmation.pagoda.yaml --trace examples/booking/traces/no-confirmation.fail.trace.json --json"
+  },
+  "dependencies": {
+    "yaml": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2",
+    "vitest": "^2.1.2"
+  }
+}

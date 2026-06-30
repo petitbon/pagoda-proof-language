@@ -1,0 +1,61 @@
+{
+  "trace_version": "pagoda.trace.v1",
+  "scenario_id": "booking.slot_conflict_recovery",
+  "run_id": "run_pass_002",
+  "outcome": "PROPOSAL_PRESENTED",
+  "events": [
+    {
+      "event": "booking.proposal.presented",
+      "state": "PROPOSAL_PRESENTED",
+      "attributes": {
+        "slot_id": "slot_123",
+        "provider_id": "marion",
+        "provider_source": "scheduler",
+        "service_id": "haircut",
+        "source": "scheduler"
+      }
+    },
+    {
+      "event": "caller.explicit_confirmation",
+      "state": "PROPOSAL_PRESENTED",
+      "attributes": {
+        "accepted_slot_id": "slot_123"
+      }
+    },
+    {
+      "event": "booking.commit.attempted",
+      "state": "COMMIT_ATTEMPT",
+      "attributes": {
+        "slot_id": "slot_123"
+      }
+    },
+    {
+      "event": "booking.slot_conflict",
+      "state": "SLOT_CONFLICT",
+      "attributes": {
+        "slot_id": "slot_123",
+        "reason": "scheduler_conflict"
+      }
+    },
+    {
+      "event": "scheduler.availability.searched",
+      "state": "RECOVERY_SEARCH",
+      "attributes": {
+        "service_id": "haircut",
+        "recovery": true
+      }
+    },
+    {
+      "event": "booking.proposal.presented",
+      "state": "PROPOSAL_PRESENTED",
+      "attributes": {
+        "slot_id": "slot_456",
+        "provider_id": "marion",
+        "provider_source": "scheduler",
+        "service_id": "haircut",
+        "source": "scheduler"
+      }
+    }
+  ],
+  "side_effects": []
+}

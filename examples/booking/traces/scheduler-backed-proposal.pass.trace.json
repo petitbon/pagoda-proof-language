@@ -1,0 +1,37 @@
+{
+  "trace_version": "pagoda.trace.v1",
+  "scenario_id": "booking.scheduler_backed_proposal",
+  "run_id": "run_pass_001",
+  "outcome": "PROPOSAL_PRESENTED",
+  "events": [
+    {
+      "event": "caller.wish.captured",
+      "state": "WISH_CAPTURED",
+      "attributes": {
+        "service_id": "haircut",
+        "date_preference": "tomorrow afternoon"
+      }
+    },
+    {
+      "event": "scheduler.availability.searched",
+      "state": "AVAILABILITY_SEARCHED",
+      "attributes": {
+        "service_id": "haircut",
+        "date_window": "2026-07-01T12:00:00-04:00/2026-07-01T17:00:00-04:00"
+      }
+    },
+    {
+      "event": "booking.proposal.presented",
+      "state": "PROPOSAL_PRESENTED",
+      "attributes": {
+        "slot_id": "slot_123",
+        "provider_id": "marion",
+        "provider_source": "scheduler",
+        "service_id": "haircut",
+        "start_time": "2026-07-01T14:30:00-04:00",
+        "source": "scheduler"
+      }
+    }
+  ],
+  "side_effects": []
+}
